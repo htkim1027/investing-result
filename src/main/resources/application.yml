@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sky_board
+    username: postgres
+    password: 1234          # 너가 설정한 비번
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update     # 처음엔 update, 나중엔 validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      mode: always
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    view:
+      prefix: /templates/
+      suffix: .html
+
+  server:
+    port: 8080
+
+  thymeleaf:
+    cache: false                    # 개발 중에는 꼭 false
+    prefix: classpath:/templates/   # 이 줄이 없으면 템플릿을 아예 안 찾음!!!
+    suffix: .html
+    enabled: true                   # 이거 없으면 Thymeleaf 비활성화됨
+    encoding: UTF-8
+    mode: HTML
